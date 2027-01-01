@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WACOTI — We're All Creatives On The Inside</title>
+<meta name="description" content="Slogan merch for creatives. Stop Asking Creatives To Create For Free, Net 30 Means Net 30, Freelance Doesn't Mean Free Work. Hoodies, tees, totes and mugs, printed to order.">
+<meta property="og:title" content="WACOTI — We're All Creatives On The Inside">
+<meta property="og:description" content="Slogan merch for creatives. Wear the statement.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wacoti.com/">
+<meta property="og:image" content="https://files.cdn.printful.com/files/ce5/ce5967396832347fbf87aebef0d9507c_preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Google tag (gtag.js) -->
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -290,6 +297,21 @@
     border-color: var(--acid);
   }
 
+  .trust-bar { display:flex; gap:12px; flex-wrap:wrap; margin:-36px 0 48px; }
+  .trust-item { border:1px solid var(--border); padding:10px 16px; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); }
+  .trust-item b { color:var(--acid); font-weight:400; }
+  .capture { border:1px solid var(--acid); padding:40px 28px; text-align:center; margin:0 0 72px; }
+  .capture h3 { font-family:'Bebas Neue',cursive; font-size:clamp(32px,5vw,52px); letter-spacing:2px; line-height:1; }
+  .capture h3 span { color:var(--acid); }
+  .capture p { font-size:12px; color:var(--text-muted); letter-spacing:1px; margin:12px auto 22px; max-width:440px; line-height:1.7; }
+  .capture-form { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .capture-form input { background:transparent; border:1px solid var(--border); color:var(--white); padding:14px 18px; font-family:'DM Mono',monospace; font-size:12px; min-width:min(320px,80vw); }
+  .capture-form button { background:var(--acid); color:var(--black); border:none; padding:14px 28px; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; text-transform:uppercase; cursor:pointer; }
+  .capture-msg { font-size:11px; letter-spacing:1px; margin-top:14px; color:var(--acid); min-height:14px; }
+  .ship-progress { margin-bottom:16px; }
+  .ship-progress p { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+  .ship-bar { height:4px; background:var(--mid); }
+  .ship-fill { height:100%; background:var(--acid); transition:width .3s; }
   .collection { margin-bottom: 72px; }
   .collection-head { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:14px; }
   .collection-title { font-family:'Bebas Neue',cursive; font-size:clamp(28px,4vw,44px); letter-spacing:2px; line-height:1; }
@@ -1217,8 +1239,23 @@
       <button class="filter-tab" data-filter="accessories" onclick="filterProducts('accessories', this)">Accessories</button>
     </div>
   </div>
+  <div class="trust-bar">
+    <span class="trust-item"><b>Free shipping</b> over $75</span>
+    <span class="trust-item"><b>Printed to order</b> in 2-5 business days</span>
+    <span class="trust-item"><b>Secure checkout</b> via Stripe</span>
+    <span class="trust-item"><b>10% off</b> first order with email signup</span>
+  </div>
   <div id="shopSections">
     <div class="loading-state"><div class="loader"></div><p class="loading-text">Loading the drop...</p></div>
+  </div>
+  <div class="capture" id="capture">
+    <h3>GET <span>10% OFF</span> YOUR FIRST ORDER</h3>
+    <p>Join the list for new statements, limited drops, and creative-industry real talk. No spam, unsubscribe anytime.</p>
+    <form class="capture-form" onsubmit="return subscribeEmail(event)">
+      <input type="email" id="captureEmail" placeholder="your@email.com" required autocomplete="email">
+      <button type="submit">Get My Code</button>
+    </form>
+    <p class="capture-msg" id="captureMsg"></p>
   </div>
 </section>
 
@@ -1259,7 +1296,8 @@
       <span class="cart-total-label">Total</span>
       <span class="cart-total-amount" id="cartTotal">$0.00</span>
     </div>
-    <p class="cart-note">Shipping calculated at checkout. Free standard shipping on orders over $100.</p>
+    <div class="ship-progress"><p id="shipProgressText"></p><div class="ship-bar"><div class="ship-fill" id="shipFill" style="width:0%"></div></div></div>
+    <p class="cart-note">Shipping calculated at checkout. Free standard shipping on orders over $75.</p>
     <button class="checkout-btn" onclick="openCheckout()">Checkout →</button>
   </div>
 </div>
@@ -1685,6 +1723,11 @@ const PRODUCT_CONTENT = {
     details: ['100% combed and ring-spun cotton', 'Fabric weight: 4.2 oz. (142 g/m²)', 'Shoulder-to-shoulder taping', 'Side-seamed construction', 'Unisex relaxed fit'],
     sizeGuide: [['S','18','28'],['M','20','29'],['L','22','30'],['XL','24','31'],['2XL','26','32'],['3XL','28','33']]
   },
+  accessories: {
+    description: "Everyday pieces carrying the statement into the rooms where the work happens.",
+    details: ['Printed to order', 'Ships in 2-5 business days', 'Designed by WACOTI'],
+    sizeGuide: []
+  },
   stickers: {
     description: "Stick your WACOTI energy anywhere. Weatherproof, UV-resistant vinyl. Slap it on your laptop, water bottle, camera body — wherever creatives live.",
     details: ['Durable vinyl material', 'UV and water resistant', 'Matte finish', 'Easy to apply, residue-free removal'],
@@ -1929,6 +1972,13 @@ function renderCart() {
   `).join('');
 
   document.getElementById('cartTotal').textContent = `$${(total / 100).toFixed(2)}`;
+  const shipText = document.getElementById('shipProgressText');
+  const shipFill = document.getElementById('shipFill');
+  if (shipText && shipFill) {
+    const dollars = total / 100;
+    shipFill.style.width = Math.min(100, dollars / 75 * 100) + '%';
+    shipText.textContent = dollars >= 75 ? 'Free shipping unlocked' : `$${(75 - dollars).toFixed(2)} away from free shipping`;
+  }
   footer.style.display = 'block';
 }
 
@@ -2147,6 +2197,20 @@ async function placeOrder() {
 }
 
 // ============================================================
+async function subscribeEmail(e) {
+  e.preventDefault();
+  const email = document.getElementById('captureEmail').value.trim();
+  const msg = document.getElementById('captureMsg');
+  msg.textContent = 'Saving...';
+  try {
+    await fetch('/api/subscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email }) });
+  } catch (err) { /* code still shown; list sync retries server-side */ }
+  localStorage.setItem('wacoti_email', email);
+  msg.textContent = 'You are in. Use code WACOTI10 for 10% off at checkout.';
+  if (window.gtag) gtag('event', 'generate_lead', { method: 'email_capture' });
+  return false;
+}
+
 // PROMO CODES
 // ============================================================
 const PROMO_CODES = {
@@ -2189,7 +2253,7 @@ function getDiscountedTotal() {
   let discount = 0;
   if (activePromo?.type === 'percent') discount = subtotal * (activePromo.value / 100);
   if (activePromo?.type === 'fixed') discount = Math.min(subtotal - 1, activePromo.value); // floor at $1
-  const shipping = (activePromo?.type === 'shipping' || activePromo?.freeShip) ? 0 : shippingCost;
+  const shipping = (activePromo?.type === 'shipping' || activePromo?.freeShip || subtotal - discount >= 75) ? 0 : shippingCost;
   return { subtotal, discount, shipping, total: Math.max(1, subtotal - discount + shipping) };
 }
 
@@ -2198,7 +2262,7 @@ function refreshOrderSummary() {
   const summary = document.getElementById('checkoutSummary');
   if (!summary) return;
 
-  const shippingDisplay = activePromo?.type === 'shipping'
+  const shippingDisplay = shipping === 0
     ? 'FREE'
     : selectedShippingRate
       ? `$${shipping.toFixed(2)}`
