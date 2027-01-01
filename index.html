@@ -4,6 +4,13 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>WACOTI — We're All Creatives On The Inside</title>
+<meta name="description" content="Slogan merch for creatives. Stop Asking Creatives To Create For Free, Net 30 Means Net 30, Freelance Doesn't Mean Free Work. Hoodies, tees, totes and mugs, printed to order.">
+<meta property="og:title" content="WACOTI — We're All Creatives On The Inside">
+<meta property="og:description" content="Slogan merch for creatives. Wear the statement.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wacoti.com/">
+<meta property="og:image" content="https://files.cdn.printful.com/files/ce5/ce5967396832347fbf87aebef0d9507c_preview.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <!-- Google tag (gtag.js) -->
 <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -290,6 +297,26 @@
     border-color: var(--acid);
   }
 
+  .trust-bar { display:flex; gap:12px; flex-wrap:wrap; margin:-36px 0 48px; }
+  .trust-item { border:1px solid var(--border); padding:10px 16px; font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); }
+  .trust-item b { color:var(--acid); font-weight:400; }
+  .capture { border:1px solid var(--acid); padding:40px 28px; text-align:center; margin:0 0 72px; }
+  .capture h3 { font-family:'Bebas Neue',cursive; font-size:clamp(32px,5vw,52px); letter-spacing:2px; line-height:1; }
+  .capture h3 span { color:var(--acid); }
+  .capture p { font-size:12px; color:var(--text-muted); letter-spacing:1px; margin:12px auto 22px; max-width:440px; line-height:1.7; }
+  .capture-form { display:flex; gap:8px; justify-content:center; flex-wrap:wrap; }
+  .capture-form input { background:transparent; border:1px solid var(--border); color:var(--white); padding:14px 18px; font-family:'DM Mono',monospace; font-size:12px; min-width:min(320px,80vw); }
+  .capture-form button { background:var(--acid); color:var(--black); border:none; padding:14px 28px; font-family:'DM Mono',monospace; font-size:11px; letter-spacing:3px; text-transform:uppercase; cursor:pointer; }
+  .capture-msg { font-size:11px; letter-spacing:1px; margin-top:14px; color:var(--acid); min-height:14px; }
+  .ship-progress { margin-bottom:16px; }
+  .ship-progress p { font-size:10px; letter-spacing:2px; text-transform:uppercase; color:var(--text-muted); margin-bottom:8px; }
+  .ship-bar { height:4px; background:var(--mid); }
+  .ship-fill { height:100%; background:var(--acid); transition:width .3s; }
+  .collection { margin-bottom: 72px; }
+  .collection-head { display:flex; align-items:baseline; gap:16px; flex-wrap:wrap; margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:14px; }
+  .collection-title { font-family:'Bebas Neue',cursive; font-size:clamp(28px,4vw,44px); letter-spacing:2px; line-height:1; }
+  .collection-count { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--acid); }
+  .product-tag.new { background:var(--acid); color:var(--black); border-color:var(--acid); }
   /* PRODUCT GRID */
   .product-grid {
     display: grid;
@@ -1199,37 +1226,37 @@
 
 <!-- SHOP -->
 <section class="shop" id="shop">
-
-  <!-- FEATURED COLLECTION -->
   <div class="section-header">
     <div>
-      <p style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--acid);margin-bottom:8px;">Featured Collection</p>
-      <h2 class="section-title">STOP <span>ASKING</span></h2>
-    </div>
-  </div>
-  <div class="product-grid" id="featuredGrid">
-    <div class="loading-state">
-      <div class="loader"></div>
-      <p class="loading-text">Loading the drop...</p>
-    </div>
-  </div>
-
-  <!-- THE REST -->
-  <div class="section-header" style="margin-top:80px;" id="restHeader">
-    <div>
-      <p style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--text-muted);margin-bottom:8px;">Also in the Drop</p>
-      <h2 class="section-title">MORE <span>WACOTI</span></h2>
+      <p style="font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--acid);margin-bottom:8px;">Shop by Statement</p>
+      <h2 class="section-title">THE <span>DROP</span></h2>
     </div>
     <div class="filter-tabs" id="filterTabs">
-      <button class="filter-tab active" onclick="filterProducts('all', this)">All</button>
-      <button class="filter-tab" onclick="filterProducts('hoodies', this)">Hoodies</button>
-      <button class="filter-tab" onclick="filterProducts('sweaters', this)">Sweaters</button>
-      <button class="filter-tab" onclick="filterProducts('tees', this)">Tees</button>
-      <button class="filter-tab" onclick="filterProducts('stickers', this)">Stickers</button>
+      <button class="filter-tab active" data-filter="all" onclick="filterProducts('all', this)">All</button>
+      <button class="filter-tab" data-filter="hoodies" onclick="filterProducts('hoodies', this)">Hoodies</button>
+      <button class="filter-tab" data-filter="tees" onclick="filterProducts('tees', this)">Tees</button>
+      <button class="filter-tab" data-filter="sweaters" onclick="filterProducts('sweaters', this)">Sweaters</button>
+      <button class="filter-tab" data-filter="accessories" onclick="filterProducts('accessories', this)">Accessories</button>
     </div>
   </div>
-  <div class="product-grid" id="productGrid"></div>
-
+  <div class="trust-bar">
+    <span class="trust-item"><b>Free shipping</b> over $100</span>
+    <span class="trust-item"><b>Printed to order</b> in 2-5 business days</span>
+    <span class="trust-item"><b>Secure checkout</b> via Stripe</span>
+    <span class="trust-item"><b>10% off</b> first order with email signup</span>
+  </div>
+  <div id="shopSections">
+    <div class="loading-state"><div class="loader"></div><p class="loading-text">Loading the drop...</p></div>
+  </div>
+  <div class="capture" id="capture">
+    <h3>GET <span>10% OFF</span> YOUR FIRST ORDER</h3>
+    <p>Join the list for new statements, limited drops, and creative-industry real talk. No spam, unsubscribe anytime.</p>
+    <form class="capture-form" onsubmit="return subscribeEmail(event)">
+      <input type="email" id="captureEmail" placeholder="your@email.com" required autocomplete="email">
+      <button type="submit">Get My Code</button>
+    </form>
+    <p class="capture-msg" id="captureMsg"></p>
+  </div>
 </section>
 
 <!-- MANIFESTO -->
@@ -1269,6 +1296,7 @@
       <span class="cart-total-label">Total</span>
       <span class="cart-total-amount" id="cartTotal">$0.00</span>
     </div>
+    <div class="ship-progress"><p id="shipProgressText"></p><div class="ship-bar"><div class="ship-fill" id="shipFill" style="width:0%"></div></div></div>
     <p class="cart-note">Shipping calculated at checkout. Free standard shipping on orders over $100.</p>
     <button class="checkout-btn" onclick="openCheckout()">Checkout →</button>
   </div>
@@ -1505,92 +1533,102 @@ function categorizeProduct(product) {
   const title = (product.title || '').toLowerCase();
   if (title.includes('hoodie')) return 'hoodies';
   if (title.includes('sweater') || title.includes('sweatshirt') || title.includes('crewneck')) return 'sweaters';
-  if (title.includes('sticker') || title.includes('decal')) return 'stickers';
-  return 'tees';
+  if (title.includes('tee') || title.includes('t-shirt')) return 'tees';
+  return 'accessories';
 }
+const COLLECTIONS = [
+  { key:'stop-asking', title:'Stop Asking Creatives To Create For Free', match:t=>t.includes('stop asking') },
+  { key:'net-30', title:'Net 30 Means Net 30', match:t=>t.includes('net 30') },
+  { key:'freelance', title:"Freelance Doesn't Mean Free Work", match:t=>t.includes('freelance doesn') },
+  { key:'more', title:'More Statements', match:()=>true },
+];
+const PIECE_ORDER = { hoodies:0, tees:1, sweaters:2, accessories:3 };
+function pieceName(product) {
+  const t=(product.title||'').toLowerCase();
+  if (t.includes('hoodie')) return 'Hoodie';
+  if (t.includes('crewneck')) return 'Crewneck';
+  if (t.includes('sweater')) return 'Sweater';
+  if (t.includes('tote')) return 'Tote';
+  if (t.includes('mug')) return 'Mug';
+  if (t.includes('sticker')) return 'Sticker';
+  if (t.includes('tee')) return 'Tee';
+  return product.title.replace(/^WACOTI\s+/i,'').replace(/['"]/g,'');
+}
+function isNewProduct(product) { return /^WACOTI\s/i.test(product.title||''); }
 
 function getProductPrice(product) {
   if (!product.variants || !product.variants.length) return 'Starting at —';
   const prices = product.variants.map(v => v.price);
   if (!prices.length) return 'Starting at —';
   const min = Math.min(...prices);
-  return `Starting at $${(min / 100).toFixed(2)}`;
+  const max = Math.max(...prices);
+  return min === max ? `$${(min/100).toFixed(0)}` : `from $${(min/100).toFixed(0)}`;
 }
 
 function getProductImage(product) {
-  return product.thumbnail || product.variants?.[0]?.preview || null;
+  const thumb = product.thumbnail;
+  if (thumb && /\.(png|jpe?g|webp)(\?|$)/i.test(thumb)) return thumb;
+  return product.variants?.[0]?.preview || product.variants?.[0]?.product_image || null;
 }
 
-function makeProductCard(product) {
+function makeProductCard(product, inCollection) {
   const cat = categorizeProduct(product);
   const price = getProductPrice(product);
   const img = getProductImage(product);
-  const tagLabel = { hoodies: 'Hoodie', sweaters: 'Sweater', tees: 'Tee', stickers: 'Sticker' }[cat] || 'Apparel';
+  const tagLabel = { hoodies:'Hoodie', sweaters:'Sweater', tees:'Tee', accessories:'Accessory' }[cat];
+  const name = inCollection ? pieceName(product) : product.title.replace(/^WACOTI\s+/i,'').replace(/['"]/g,'');
   return `
     <div class="product-card" data-cat="${cat}" data-id="${product.id}">
       <div class="product-img-wrap">
-        ${img
-          ? `<img src="${img}" alt="${product.title}" loading="lazy">`
-          : `<div class="product-placeholder"><span class="placeholder-icon">🖤</span><span>Coming Soon</span></div>`
-        }
+        ${img ? `<img src="${img}" alt="${product.title}" loading="lazy">`
+              : `<div class="product-placeholder"><span>Coming Soon</span></div>`}
         <div class="product-overlay">
-          <button class="quick-add" onclick="openSizeModal('${product.id}')">
-            Select Size →
-          </button>
+          <button class="quick-add" onclick="openSizeModal('${product.id}')">Select Options →</button>
         </div>
       </div>
       <div class="product-info">
-        <div class="product-tags">
-          <span class="product-tag">${tagLabel}</span>
-        </div>
-        <h3 class="product-name">${product.title}</h3>
-        <p style="font-size:11px;color:var(--text-muted);letter-spacing:0.5px;margin-bottom:8px;line-height:1.5;">${getProductDescription(product.title).short}</p>
+        <div class="product-tags"><span class="product-tag">${tagLabel}</span>${isNewProduct(product) ? '<span class="product-tag new">New</span>' : ''}</div>
+        <h3 class="product-name">${name}</h3>
         <p class="product-price">${price}</p>
       </div>
-    </div>
-  `;
+    </div>`;
 }
 
 function renderProducts(products) {
-  const featuredGrid = document.getElementById('featuredGrid');
-  const restGrid = document.getElementById('productGrid');
-
-  // Featured = anything with "stop asking" in title
-  const featured = products.filter(p => p.title.toLowerCase().includes('stop asking'));
-
-  // Rest = everything else, filtered by active tab
-  const rest = products.filter(p => !p.title.toLowerCase().includes('stop asking'));
-  const filteredRest = activeFilter === 'all'
-    ? rest
-    : rest.filter(p => categorizeProduct(p) === activeFilter);
-
-  // Render featured
-  if (featured.length) {
-    featuredGrid.innerHTML = featured.map(makeProductCard).join('');
-  } else {
-    featuredGrid.innerHTML = '';
+  const wrap = document.getElementById('shopSections');
+  // filter counts
+  const counts = { all: products.length };
+  products.forEach(p => { const c = categorizeProduct(p); counts[c] = (counts[c]||0)+1; });
+  document.querySelectorAll('.filter-tab').forEach(b => {
+    const f = b.dataset.filter;
+    b.textContent = b.textContent.replace(/\s*\d+$/, '') + ' ' + (counts[f]||0);
+  });
+  const visible = activeFilter === 'all' ? products : products.filter(p => categorizeProduct(p) === activeFilter);
+  if (!visible.length) {
+    wrap.innerHTML = `<div class="empty-state"><p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);">Nothing here yet</p></div>`;
+    return;
   }
-
-  // Render rest — always show section, show empty message if filter has no matches
-  document.getElementById('restHeader').style.display = '';
-  if (filteredRest.length) {
-    restGrid.innerHTML = filteredRest.map(makeProductCard).join('');
-  } else {
-    restGrid.innerHTML = `<div class="empty-state" style="grid-column:1/-1;padding:40px;border:1px dashed var(--border);text-align:center;">
-      <p style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);">No ${activeFilter} in this section yet</p>
+  const claimed = new Set();
+  wrap.innerHTML = COLLECTIONS.map(col => {
+    const items = visible.filter(p => !claimed.has(p.id) && col.match((p.title||'').toLowerCase()));
+    items.forEach(p => claimed.add(p.id));
+    if (!items.length) return '';
+    items.sort((a,b) => PIECE_ORDER[categorizeProduct(a)] - PIECE_ORDER[categorizeProduct(b)]);
+    return `<div class="collection">
+      <div class="collection-head"><h3 class="collection-title">${col.title}</h3><span class="collection-count">${items.length} piece${items.length>1?'s':''}</span></div>
+      <div class="product-grid">${items.map(p => makeProductCard(p, col.key !== 'more')).join('')}</div>
     </div>`;
-  }
+  }).join('');
 }
 
 function renderEmpty() {
-  document.getElementById('featuredGrid').innerHTML = `
+  document.getElementById('shopSections').innerHTML = `
     <div class="empty-state">
       <h3 class="empty-state-title">DROP COMING SOON</h3>
       <p>We're loading up the store. Check back shortly — or follow us on Instagram to be first to know when products drop.</p>
       <a href="https://instagram.com/wacoti_" class="btn-primary" target="_blank">Follow @wacoti_</a>
     </div>
   `;
-  document.getElementById('productGrid').innerHTML = '';
 }
 
 function filterProducts(cat, btn) {
@@ -1684,6 +1722,11 @@ const PRODUCT_CONTENT = {
     description: "Clean lines, bold message. WACOTI tees are made for creatives who let their work speak — and their clothes say what they mean. Soft, lightweight, and true to size.",
     details: ['100% combed and ring-spun cotton', 'Fabric weight: 4.2 oz. (142 g/m²)', 'Shoulder-to-shoulder taping', 'Side-seamed construction', 'Unisex relaxed fit'],
     sizeGuide: [['S','18','28'],['M','20','29'],['L','22','30'],['XL','24','31'],['2XL','26','32'],['3XL','28','33']]
+  },
+  accessories: {
+    description: "Everyday pieces carrying the statement into the rooms where the work happens.",
+    details: ['Printed to order', 'Ships in 2-5 business days', 'Designed by WACOTI'],
+    sizeGuide: []
   },
   stickers: {
     description: "Stick your WACOTI energy anywhere. Weatherproof, UV-resistant vinyl. Slap it on your laptop, water bottle, camera body — wherever creatives live.",
@@ -1929,6 +1972,13 @@ function renderCart() {
   `).join('');
 
   document.getElementById('cartTotal').textContent = `$${(total / 100).toFixed(2)}`;
+  const shipText = document.getElementById('shipProgressText');
+  const shipFill = document.getElementById('shipFill');
+  if (shipText && shipFill) {
+    const dollars = total / 100;
+    shipFill.style.width = Math.min(100, dollars / 100 * 100) + '%';
+    shipText.textContent = dollars >= 100 ? 'Free shipping unlocked' : `$${(100 - dollars).toFixed(2)} away from free shipping`;
+  }
   footer.style.display = 'block';
 }
 
@@ -2147,6 +2197,24 @@ async function placeOrder() {
 }
 
 // ============================================================
+async function subscribeEmail(e) {
+  e.preventDefault();
+  const email = document.getElementById('captureEmail').value.trim();
+  const msg = document.getElementById('captureMsg');
+  msg.textContent = 'Saving...';
+  try {
+    const res = await fetch('/api/subscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email }) });
+    if (!res.ok) throw new Error('subscribe failed');
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Check the email and try again.';
+    return false;
+  }
+  localStorage.setItem('wacoti_email', email);
+  msg.textContent = 'Check your inbox, your 10% code is on its way to ' + email + '.';
+  if (window.gtag) gtag('event', 'generate_lead', { method: 'email_capture' });
+  return false;
+}
+
 // PROMO CODES
 // ============================================================
 const PROMO_CODES = {
@@ -2189,7 +2257,7 @@ function getDiscountedTotal() {
   let discount = 0;
   if (activePromo?.type === 'percent') discount = subtotal * (activePromo.value / 100);
   if (activePromo?.type === 'fixed') discount = Math.min(subtotal - 1, activePromo.value); // floor at $1
-  const shipping = (activePromo?.type === 'shipping' || activePromo?.freeShip) ? 0 : shippingCost;
+  const shipping = (activePromo?.type === 'shipping' || activePromo?.freeShip || subtotal - discount >= 100) ? 0 : shippingCost;
   return { subtotal, discount, shipping, total: Math.max(1, subtotal - discount + shipping) };
 }
 
@@ -2198,7 +2266,7 @@ function refreshOrderSummary() {
   const summary = document.getElementById('checkoutSummary');
   if (!summary) return;
 
-  const shippingDisplay = activePromo?.type === 'shipping'
+  const shippingDisplay = shipping === 0
     ? 'FREE'
     : selectedShippingRate
       ? `$${shipping.toFixed(2)}`
