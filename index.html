@@ -1240,7 +1240,7 @@
     </div>
   </div>
   <div class="trust-bar">
-    <span class="trust-item"><b>Free shipping</b> over $75</span>
+    <span class="trust-item"><b>Free shipping</b> over $100</span>
     <span class="trust-item"><b>Printed to order</b> in 2-5 business days</span>
     <span class="trust-item"><b>Secure checkout</b> via Stripe</span>
     <span class="trust-item"><b>10% off</b> first order with email signup</span>
@@ -1297,7 +1297,7 @@
       <span class="cart-total-amount" id="cartTotal">$0.00</span>
     </div>
     <div class="ship-progress"><p id="shipProgressText"></p><div class="ship-bar"><div class="ship-fill" id="shipFill" style="width:0%"></div></div></div>
-    <p class="cart-note">Shipping calculated at checkout. Free standard shipping on orders over $75.</p>
+    <p class="cart-note">Shipping calculated at checkout. Free standard shipping on orders over $100.</p>
     <button class="checkout-btn" onclick="openCheckout()">Checkout →</button>
   </div>
 </div>
@@ -1976,8 +1976,8 @@ function renderCart() {
   const shipFill = document.getElementById('shipFill');
   if (shipText && shipFill) {
     const dollars = total / 100;
-    shipFill.style.width = Math.min(100, dollars / 75 * 100) + '%';
-    shipText.textContent = dollars >= 75 ? 'Free shipping unlocked' : `$${(75 - dollars).toFixed(2)} away from free shipping`;
+    shipFill.style.width = Math.min(100, dollars / 100 * 100) + '%';
+    shipText.textContent = dollars >= 100 ? 'Free shipping unlocked' : `$${(100 - dollars).toFixed(2)} away from free shipping`;
   }
   footer.style.display = 'block';
 }
@@ -2203,10 +2203,14 @@ async function subscribeEmail(e) {
   const msg = document.getElementById('captureMsg');
   msg.textContent = 'Saving...';
   try {
-    await fetch('/api/subscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email }) });
-  } catch (err) { /* code still shown; list sync retries server-side */ }
+    const res = await fetch('/api/subscribe', { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({ email }) });
+    if (!res.ok) throw new Error('subscribe failed');
+  } catch (err) {
+    msg.textContent = 'Something went wrong. Check the email and try again.';
+    return false;
+  }
   localStorage.setItem('wacoti_email', email);
-  msg.textContent = 'You are in. Use code WACOTI10 for 10% off at checkout.';
+  msg.textContent = 'Check your inbox, your 10% code is on its way to ' + email + '.';
   if (window.gtag) gtag('event', 'generate_lead', { method: 'email_capture' });
   return false;
 }
@@ -2253,7 +2257,7 @@ function getDiscountedTotal() {
   let discount = 0;
   if (activePromo?.type === 'percent') discount = subtotal * (activePromo.value / 100);
   if (activePromo?.type === 'fixed') discount = Math.min(subtotal - 1, activePromo.value); // floor at $1
-  const shipping = (activePromo?.type === 'shipping' || activePromo?.freeShip || subtotal - discount >= 75) ? 0 : shippingCost;
+  const shipping = (activePromo?.type === 'shipping' || activePromo?.freeShip || subtotal - discount >= 100) ? 0 : shippingCost;
   return { subtotal, discount, shipping, total: Math.max(1, subtotal - discount + shipping) };
 }
 
